@@ -3,6 +3,9 @@ using UnityEngine;
 [RequireComponent(typeof(Rigidbody2D))]
 public class PlayerMovement : MonoBehaviour
 {
+
+    public int ShotsLeft => shotsLeft;
+    public int MaxShots => maxShots;
     [Header("Movimiento")]
     [SerializeField] private float speed = 10f;
     [SerializeField] private SpriteRenderer spriteRenderer;
