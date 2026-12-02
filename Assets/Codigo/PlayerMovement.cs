@@ -221,14 +221,13 @@ public class PlayerMovement : MonoBehaviour
 
         if (animator != null) animator.SetBool(IsDashingHash, false);
 
-        // apaga la estela y devuelve el sprite a su forma normal
-        if (trail != null) trail.emitting = false;
-        ApplyStretch(false);
+ 
     }
 
     // crea una copia transparente del sprite que se va desvaneciendo
     private void SpawnAfterImage()
-    {
+    {// Crea un objeto llamado "AfterImage", le agrega el componente AfterImage y lo inicializa para generar una estela del personaje que se desvanece con el tiempo.
+        //Init recibe el spriteRenderer del jugador, el color de la estela y el tiempo que tarda en desaparecer.
         GameObject go = new GameObject("AfterImage");
         go.AddComponent<AfterImage>().Init(spriteRenderer, afterImageColor, afterImageFade);
     }
@@ -241,14 +240,21 @@ public class PlayerMovement : MonoBehaviour
         // no escalar el objeto que tiene el collider
         if (t == transform) return;
 
-        // si se apaga, vuelve al tamaño original
+        // si se apaga, vuelve al tamaño original ! negacion
         if (!on) { t.localScale = baseScale; return; }
 
-        // si el dash es mas horizontal se estira a lo ancho, si no a lo alto
+        // Comprueba si el movimiento es más horizontal que vertical.
+        // Si es horizontal, estira el objeto a lo ancho; si es vertical, lo estira a lo alto.
         bool horizontal = Mathf.Abs(dashDirection.x) >= Mathf.Abs(dashDirection.y);
-        t.localScale = horizontal
-            ? new Vector3(baseScale.x * stretch, baseScale.y / stretch, baseScale.z)
-            : new Vector3(baseScale.x / stretch, baseScale.y * stretch, baseScale.z);
+
+        if (horizontal)
+        {
+            t.localScale = new Vector3(baseScale.x * stretch, baseScale.y / stretch, baseScale.z);
+        }
+        else
+        {
+            t.localScale = new Vector3(baseScale.x / stretch, baseScale.y * stretch, baseScale.z);
+        }
     }
 
     // ---------- disparo ----------

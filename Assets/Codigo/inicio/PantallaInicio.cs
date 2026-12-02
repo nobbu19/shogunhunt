@@ -5,7 +5,7 @@ using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
 public class PantallaInicio : MonoBehaviour
-{
+{ //simple cambio de scene con solo letas entra a la siguiente escena
     [SerializeField] private string escenaSiguiente = "Juego";
 
     private void OnEnable()

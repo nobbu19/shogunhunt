@@ -2648,12 +2648,11 @@ MonoBehaviour:
   prompt: {fileID: 0}
   lines:
   - wagasa!
-  - el general nobu
-  - ah ordenado que maten a 3 de los altos monjes de capitan enemigo
+  - El general nobunaga
+  - 'ah ordenado que maten a 3 de los altos monjes '
   - usa tu conocimento y arma para llevar a cabo la mision
   - como ninja tu no existes
-  - tu juramento hara que mueras en el momento que te vean
-  - 'piensa bien y lleva a cabo tu mision '
+  - 'tu juramento hara que mueras  cuando seas vista  '
 --- !u!61 &1287900041
 BoxCollider2D:
   m_ObjectHideFlags: 0

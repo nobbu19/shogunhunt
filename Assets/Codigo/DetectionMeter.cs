@@ -3,7 +3,7 @@ using UnityEngine;
 public class DetectionMeter : MonoBehaviour
 {
     public static DetectionMeter Instance { get; private set; }
-
+    //al ser visto se llena la barra de detección, al no ser visto se vacía 
     [SerializeField] private float maxValue = 100f;
     [SerializeField] private float drainPerSecond = 70f;   // por cada enemigo que te ve
     [SerializeField] private float recoverPerSecond = 50f; // cuando nadie te ve
@@ -12,8 +12,14 @@ public class DetectionMeter : MonoBehaviour
     private int seers;   // enemigos que te ven en este frame
     private bool dead;
 
-    // 1 = sin detectar (vida llena), 0 = detectado del todo
-    public float Normalized => current / maxValue;
+
+    public float Normalized
+    {
+        get
+        {
+            return current / maxValue;
+        }
+    }
 
     void Awake()
     {
